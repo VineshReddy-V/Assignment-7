@@ -1,0 +1,63 @@
+{
+  "queries": [
+    {
+      "id": "semantic-plague-trade-routes",
+      "query": "What devastating illness traveled along medieval commercial pathways and eliminated roughly one-third of Europeans?",
+      "semantic_recall": true,
+      "expected_sources": ["black_death.txt"],
+      "answer_anchors": [
+        "bubonic plague",
+        "Yersinia pestis",
+        "infected fleas",
+        "Silk Road"
+      ],
+      "why_semantic": "Query uses 'devastating illness', 'commercial pathways', 'eliminated' — none of which appear in the chunks. The document uses 'bubonic plague', 'Yersinia pestis', 'merchant ships', 'killing'. Only vector similarity bridges the vocabulary gap."
+    },
+    {
+      "id": "semantic-nomadic-horseback-empire",
+      "query": "Which nomadic horseback warriors from the Asian steppes forged the largest connected territorial dominion in human history?",
+      "semantic_recall": true,
+      "expected_sources": ["mongol_empire.txt"],
+      "answer_anchors": [
+        "Genghis Khan",
+        "Temujin",
+        "mounted archers",
+        "24 million square kilometers"
+      ],
+      "why_semantic": "Query uses 'nomadic horseback warriors', 'connected territorial dominion' — the document uses 'Mongol', 'Genghis Khan', 'mounted archers', 'contiguous land empire'. No keyword overlap between query and answer."
+    },
+    {
+      "id": "direct-berlin-wall-fall",
+      "query": "What year did the Berlin Wall fall, and what event triggered the opening of the border crossings?",
+      "semantic_recall": false,
+      "expected_sources": ["berlin_wall.txt"],
+      "answer_anchors": [
+        "November 9, 1989",
+        "Gunter Schabowski",
+        "immediately, without delay"
+      ]
+    },
+    {
+      "id": "direct-printing-press-inventor",
+      "query": "Who invented the movable-type printing press in Europe and in which German city?",
+      "semantic_recall": false,
+      "expected_sources": ["printing_press.txt"],
+      "answer_anchors": [
+        "Johannes Gutenberg",
+        "Mainz"
+      ]
+    },
+    {
+      "id": "direct-moon-landing-date",
+      "query": "What was the exact date of the Apollo 11 Moon landing and who were the three astronauts on the mission?",
+      "semantic_recall": false,
+      "expected_sources": ["moon_landing.txt"],
+      "answer_anchors": [
+        "July 20, 1969",
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Michael Collins"
+      ]
+    }
+  ]
+}

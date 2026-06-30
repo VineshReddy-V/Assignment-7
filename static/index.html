@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World History RAG</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="logo"><span class="logo-icon">&#x1F3DB;</span> World History RAG</h1>
+        <p class="tagline">Retrieval-Augmented Generation over 30 historical documents</p>
+      </div>
+    </header>
+
+    <!-- Status Bar -->
+    <section class="status-bar" id="statusBar">
+      <div class="status-inner">
+        <div class="status-item">
+          <span class="status-label">Index Status</span>
+          <span class="status-value" id="indexStatus">Checking...</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Documents</span>
+          <span class="status-value" id="docCount">-</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Chunks</span>
+          <span class="status-value" id="chunkCount">-</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Built At</span>
+          <span class="status-value" id="builtAt">-</span>
+        </div>
+        <button class="btn btn-build" id="buildBtn" onclick="buildIndex()">Build Index</button>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Query Section -->
+      <section class="query-section">
+        <h2 class="section-title">Ask a Question</h2>
+        <div class="query-box">
+          <textarea id="queryInput" placeholder="e.g. What devastating illness traveled along medieval commercial pathways and eliminated roughly one-third of Europeans?" rows="3"></textarea>
+          <div class="query-controls">
+            <label class="toggle-label">
+              <input type="checkbox" id="useIndex" checked>
+              <span class="toggle-text">Use Index (uncheck to test without RAG)</span>
+            </label>
+            <button class="btn btn-ask" id="askBtn" onclick="askQuestion()">Ask</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preset Queries -->
+      <section class="presets-section">
+        <h3 class="section-subtitle">Evaluation Queries</h3>
+        <div class="presets-grid" id="presetsGrid"></div>
+      </section>
+
+      <!-- Answer Section -->
+      <section class="answer-section" id="answerSection" style="display:none;">
+        <h2 class="section-title">Answer</h2>
+        <div class="answer-card" id="answerCard">
+          <div class="answer-meta" id="answerMeta"></div>
+          <div class="answer-text" id="answerText"></div>
+        </div>
+        <div class="sources-list" id="sourcesList"></div>
+      </section>
+
+      <!-- Loading -->
+      <div class="loading" id="loading" style="display:none;">
+        <div class="spinner"></div>
+        <p>Processing your query...</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>EAG3 Session 7 Assignment &mdash; World History RAG App</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
